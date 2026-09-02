@@ -36,6 +36,8 @@
   --badge-web-text:#f472b6;
   --badge-db:     rgba(234,179,8,0.15);
   --badge-db-text:#facc15;
+  --badge-arch:   rgba(99,102,241,0.15);
+  --badge-arch-text:#a5b4fc;
 
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -352,6 +354,13 @@ ul { list-style: none; }
   line-height: 1.7;
   max-width: 580px;
 }
+.hero-motto {
+  font-size: var(--text-sm);
+  color: var(--accent);
+  font-style: italic;
+  letter-spacing: 0.01em;
+  opacity: 0.85;
+}
 .br-desktop { display: inline; }
 
 .hero-tags {
@@ -387,33 +396,6 @@ ul { list-style: none; }
 }
 .hero-socials a:hover { color: var(--text-primary); transform: translateY(-2px); }
 
-.hero-stack {
-  margin-top: 0.5rem;
-  border-top: 1px solid var(--border);
-  padding-top: 1.5rem;
-  width: 100%;
-}
-.stack-label {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 0.75rem;
-  font-family: var(--font-mono);
-}
-.stack-icons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: center;
-  align-items: center;
-}
-.stack-icons img {
-  opacity: 0.75;
-  transition: opacity var(--transition), transform var(--transition);
-  filter: grayscale(20%);
-}
-.stack-icons img:hover { opacity: 1; transform: translateY(-2px); filter: grayscale(0); }
 
 .hero-scroll-indicator {
   position: absolute;
@@ -487,6 +469,7 @@ ul { list-style: none; }
 .badge--mobile { background: var(--badge-mobile); color: var(--badge-mobile-text); }
 .badge--web    { background: var(--badge-web);    color: var(--badge-web-text);    }
 .badge--db     { background: var(--badge-db);     color: var(--badge-db-text);     }
+.badge--arch   { background: var(--badge-arch);   color: var(--badge-arch-text);   }
 
 .project-date {
   font-size: var(--text-xs);

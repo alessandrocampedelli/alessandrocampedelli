@@ -23,12 +23,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Copy latest root documents to portfolio
+        run: |
+          cp Alessandro_Campedelli_CV.pdf portfolio/Alessandro_Campedelli_CV.pdf
+          cp campedelli_alessandro_tesi.pdf portfolio/campedelli_alessandro_tesi.pdf
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: './portfolio'
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
