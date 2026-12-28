@@ -5,6 +5,7 @@ import type { Lang } from '../types';
 import { COPY, PROFILE } from '../data/content';
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from './BrandIcons';
 import { BrandLogo } from './BrandLogo';
+import { PilotIdleMark } from './PilotIdleMark';
 
 interface ContactFooterProps {
   lang: Lang;
@@ -80,17 +81,21 @@ export function ContactFooter({ lang, onLangChange }: ContactFooterProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-8 space-y-3"
+            className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
           >
-            <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#71717A] sm:text-[12px]">
-              {t.eyebrow}
-            </p>
-            <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#FAFAFA] sm:text-[40px]">
-              {t.title}
-            </h2>
-            <p className="max-w-[600px] text-[15px] leading-[1.55] text-[#A1A1AA] sm:text-[16px]">
-              {t.subtitle}
-            </p>
+            <div className="space-y-3">
+              <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#71717A] sm:text-[12px]">
+                {t.eyebrow}
+              </p>
+              <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#FAFAFA] sm:text-[40px]">
+                {t.title}
+              </h2>
+              <p className="max-w-[600px] text-[15px] leading-[1.55] text-[#A1A1AA] sm:text-[16px]">
+                {t.subtitle}
+              </p>
+            </div>
+
+            <PilotIdleMark lang={lang} />
           </motion.div>
 
           {/* 4 Contact Bento Cards */}
