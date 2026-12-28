@@ -24,10 +24,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Copy latest root documents to portfolio
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: portfolio/package-lock.json
+
+      - name: Copy latest root documents to portfolio/public
         run: |
-          cp Alessandro_Campedelli_CV.pdf portfolio/Alessandro_Campedelli_CV.pdf
-          cp campedelli_alessandro_tesi.pdf portfolio/campedelli_alessandro_tesi.pdf
+          mkdir -p portfolio/public
+          cp Alessandro_Campedelli_CV.pdf portfolio/public/Alessandro_Campedelli_CV.pdf
+          cp campedelli_alessandro_tesi.pdf portfolio/public/campedelli_alessandro_tesi.pdf
+
+      - name: Install dependencies and build
+        working-directory: ./portfolio
+        run: |
+          npm ci
+          npm run build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -35,7 +49,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './portfolio'
+          path: './portfolio/dist'
 
       - name: Deploy to GitHub Pages
         id: deployment
